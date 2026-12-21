@@ -1,0 +1,33 @@
+# Dependencies & virtual environments
+node_modules/
+frontend/node_modules/
+backend/.venv/
+.venv/
+venv/
+env/
+
+# Build outputs & caches
+frontend/dist/
+frontend/.vite/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local secrets & environment files
+.env
+.env.*
+!.env.example
+frontend/.env
+backend/.env
+!backend/.env.example
+
+# Version control & editor metadata
+.git/
+.gitignore
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
