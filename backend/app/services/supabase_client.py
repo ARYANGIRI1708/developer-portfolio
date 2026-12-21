@@ -13,6 +13,23 @@ from app.config import Settings
 logger = logging.getLogger(__name__)
 
 
+def _safe_error_summary(response: httpx.Response) -> str:
+    """Extract concise, non-sensitive error details from a Supabase error response."""
+    try:
+        body = response.json()
+        if isinstance(body, dict):
+            parts = [
+                f"{k}={body[k]}"
+                for k in ("code", "message", "hint")
+                if body.get(k)
+            ]
+            if parts:
+                return "; ".join(parts)[:220]
+    except ValueError:
+        pass
+    return f"HTTP {response.status_code}"
+
+
 class SupabaseService:
     """Thin wrapper over Supabase HTTP APIs with zero heavy SDK overhead."""
 
@@ -20,17 +37,24 @@ class SupabaseService:
         self.settings = settings
         self.base_url = settings.supabase_url.strip().rstrip("/")
 
+    @staticmethod
+    def _key_headers(key: str, *, content_type: Optional[str] = None) -> Dict[str, str]:
+        headers: Dict[str, str] = {"apikey": key}
+        # Only legacy JWT keys belong in Authorization: Bearer.
+        # Modern sb_secret_ / sb_publishable_ keys are sent via apikey.
+        if key.count(".") == 2:
+            headers["Authorization"] = f"Bearer {key}"
+        if content_type:
+            headers["Content-Type"] = content_type
+        return headers
+
     def _rest_headers(self, use_service_role: bool = False) -> Dict[str, str]:
         key = (
             self.settings.supabase_service_role_key.strip()
             if use_service_role and self.settings.has_supabase_service_role_key
             else self.settings.supabase_anon_key.strip()
         )
-        return {
-            "apikey": key,
-            "Authorization": f"Bearer {key}",
-            "Content-Type": "application/json",
-        }
+        return self._key_headers(key, content_type="application/json")
 
     def public_resume_url(self) -> str:
         if not self.settings.has_supabase_url:
@@ -79,10 +103,15 @@ class SupabaseService:
                 )
             if response.status_code == 200:
                 return response.json()
-            logger.warning("Supabase GET %s returned %s", table, response.status_code)
+            logger.warning(
+                "Supabase GET %s returned %s: %s",
+                table,
+                response.status_code,
+                _safe_error_summary(response),
+            )
             return None
         except httpx.HTTPError as exc:
-            logger.warning("Supabase GET %s failed: %s", table, exc)
+            logger.warning("Supabase GET %s failed (%s): %s", table, type(exc).__name__, exc)
             return None
 
     async def insert_contact_message(self, payload: Dict[str, Any]) -> bool:
@@ -99,10 +128,14 @@ class SupabaseService:
                 response = await client.post(url, json=payload, headers=headers)
             if response.status_code in (200, 201, 204):
                 return True
-            logger.warning("Supabase contact insert failed: %s %s", response.status_code, response.text)
+            logger.warning(
+                "Supabase contact insert failed (%s): %s",
+                response.status_code,
+                _safe_error_summary(response),
+            )
             return False
         except httpx.HTTPError as exc:
-            logger.warning("Supabase contact insert error: %s", exc)
+            logger.warning("Supabase contact insert error (%s): %s", type(exc).__name__, exc)
             return False
 
     async def sign_in_with_password(self, email: str, password: str) -> Optional[Dict[str, Any]]:
@@ -160,9 +193,7 @@ class SupabaseService:
         url = f"{self.base_url}/storage/v1/object/{bucket}/{encoded_path}"
         service_key = self.settings.supabase_service_role_key.strip()
         headers = {
-            "apikey": service_key,
-            "Authorization": f"Bearer {service_key}",
-            "Content-Type": content_type,
+            **self._key_headers(service_key, content_type=content_type),
             "x-upsert": "true",
         }
         try:
@@ -170,8 +201,12 @@ class SupabaseService:
                 response = await client.post(url, content=content, headers=headers)
             if response.status_code in (200, 201):
                 return self.public_resume_url()
-            logger.warning("Supabase Storage upload failed: %s %s", response.status_code, response.text)
+            logger.warning(
+                "Supabase Storage upload failed (%s): %s",
+                response.status_code,
+                _safe_error_summary(response),
+            )
             return None
         except httpx.HTTPError as exc:
-            logger.warning("Supabase Storage upload error: %s", exc)
+            logger.warning("Supabase Storage upload error (%s): %s", type(exc).__name__, exc)
             return None
