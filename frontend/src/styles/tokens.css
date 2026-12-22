@@ -1,73 +1,77 @@
 /* ==========================================================================
-   Design System Tokens — Navy Blue & White Identity
-   Matches the provided light & dark reference themes precisely:
-     Navy Primary : #0B1F3A
-     Deep Navy    : #071426
-     Accent Blue  : #315B91
-     Background   : #F5F7FA
-     White        : #FFFFFF
-     Text Primary : #172B45
-     Text Muted   : #718096
+   Design System Tokens — Navy Blue & White Identity (Refined)
+   Preserves the bold navy-blue & white identity with:
+     - Rich, balanced navy shades on laptop/desktop dark mode (never near-black)
+     - Layered off-white & soft blue-grey surfaces in light mode (never flat)
+     - Mobile dark mode stays slightly deeper to match its compact framing
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* --- Brand Anchors (shared across both themes) --- */
-  --navy-primary: #0b1f3a;
-  --navy-deep: #071426;
+  /* --- Brand Anchors --- */
+  --navy-primary: #0d2444;
+  --navy-deep: #091a33;
   --accent-blue: #315b91;
   --accent-blue-hover: #244877;
 
-  /* --- Surfaces (Light Mode) --- */
-  --bg-canvas: #f5f7fa;
-  --bg-alt: #ffffff;
+  /* --- Surfaces (Light Mode: layered cool alabaster & soft blue-grey) --- */
+  --bg-canvas: #eef3fa;
+  --bg-alt: #f7f9fd;
   --bg-surface: #ffffff;
-  --bg-subtle: #edf2f8;
-  --bg-header: #0b1f3a;
-  --bg-footer: #0b1f3a;
+  --bg-subtle: #e4ecf6;
+  --bg-header: #0d2444;
+  --bg-footer: #0d2444;
+
+  /* --- Subtle Section Atmosphere (Light Mode) --- */
+  --section-bg-a: linear-gradient(180deg, #f3f7fc 0%, #eaf0f8 100%);
+  --section-bg-b: radial-gradient(ellipse 80% 60% at 88% 12%, rgba(49, 91, 145, 0.08) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 55% at 10% 88%, rgba(110, 160, 230, 0.09) 0%, transparent 62%),
+    #f8fafd;
+  --section-pattern-color: rgba(49, 91, 145, 0.09);
 
   /* --- Hero Decorative Geometry (Light Mode) --- */
-  --hero-bg: #f8fafd;
-  --hero-blob-fill: #c8dcf4;
-  --hero-stripe-primary: #0b1f3a;
+  --hero-bg: radial-gradient(circle at 82% 28%, rgba(49, 91, 145, 0.12) 0%, rgba(244, 248, 253, 0.92) 48%, #edf3fa 100%);
+  --hero-blob-fill: #c6dbf5;
+  --hero-stripe-primary: #0d2444;
   --hero-stripe-secondary: #315b91;
   --hero-dot-color: #315b91;
-  --hero-glow: rgba(49, 91, 145, 0.12);
+  --hero-glow: rgba(49, 91, 145, 0.16);
 
   /* --- Ink / Typography Colors --- */
-  --text-primary: #172b45;
-  --text-secondary: #3d526d;
-  --text-muted: #718096;
+  --text-primary: #142844;
+  --text-secondary: #344a66;
+  --text-muted: #5d7088;
   --text-inverse: #ffffff;
 
   /* --- Borders --- */
-  --border-subtle: #e4eaf2;
-  --border-default: #d2dce8;
-  --border-strong: #b0c0d4;
+  --border-subtle: #dce5f0;
+  --border-default: #c6d4e5;
+  --border-strong: #9fb3cc;
 
   /* --- Accent & Buttons (Light Mode) --- */
   --accent: #315b91;
   --accent-hover: #244877;
-  --accent-soft: #e9f0fa;
-  --accent-border: #c6d6ec;
-  --accent-text: #315b91;
+  --accent-soft: #e6eef9;
+  --accent-border: #bfd2ea;
+  --accent-text: #275083;
 
-  --btn-primary-bg: #0b1f3a;
-  --btn-primary-hover: #14325c;
+  --btn-primary-bg: #0d2444;
+  --btn-primary-hover: #173a69;
   --btn-primary-text: #ffffff;
   --btn-secondary-bg: #ffffff;
-  --btn-secondary-border: #0b1f3a;
-  --btn-secondary-text: #0b1f3a;
-  --btn-secondary-hover-bg: #edf2f8;
+  --btn-secondary-border: #0d2444;
+  --btn-secondary-text: #0d2444;
+  --btn-secondary-hover-bg: #e8f0fa;
 
   /* --- Card Icons & Badges --- */
-  --icon-circle-bg: #0b1f3a;
+  --icon-circle-bg: linear-gradient(135deg, #173a69 0%, #0d2444 100%);
   --icon-circle-text: #ffffff;
-  --arrow-circle-bg: #0b1f3a;
+  --arrow-circle-bg: #0d2444;
   --arrow-circle-text: #ffffff;
-  --social-icon-color: #0b1f3a;
-  --social-icon-hover-bg: #e6eef8;
+  --social-icon-color: #0d2444;
+  --social-icon-hover-bg: #dfeaf7;
+  --card-top-accent: linear-gradient(90deg, #315b91 0%, #6a9ad9 100%);
 
   /* --- Semantic States --- */
   --status-live: #1b6b4a;
@@ -109,7 +113,7 @@
   --space-10: 2.5rem;
   --space-12: 3rem;
   --space-16: 4rem;
-  --space-24: clamp(3.75rem, 6.5vw, 5.5rem);
+  --space-24: clamp(3.75rem, 6.2vw, 5.25rem);
 
   /* --- Layout --- */
   --container-max: 74rem;
@@ -121,10 +125,10 @@
   --radius-lg: 16px;
   --radius-full: 9999px;
 
-  /* --- Elevation --- */
-  --shadow-xs: 0 2px 6px rgba(11, 31, 58, 0.04);
-  --shadow-sm: 0 8px 24px rgba(11, 31, 58, 0.07);
-  --shadow-md: 0 14px 34px rgba(11, 31, 58, 0.11);
+  /* --- Elevation (soft layered depth) --- */
+  --shadow-xs: 0 2px 6px rgba(13, 36, 68, 0.05);
+  --shadow-sm: 0 4px 12px rgba(13, 36, 68, 0.05), 0 12px 28px rgba(13, 36, 68, 0.06);
+  --shadow-md: 0 8px 18px rgba(13, 36, 68, 0.07), 0 18px 40px rgba(13, 36, 68, 0.11);
 
   /* --- Motion --- */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -139,61 +143,103 @@
 }
 
 /* ==========================================================================
-   Dark Theme — Deep Navy Elegance
+   Dark Theme — Mobile preserves compact deep navy elegance
    ========================================================================== */
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --bg-canvas: #071426;
-  --bg-alt: #0a1b33;
-  --bg-surface: #0e223f;
-  --bg-subtle: #142d52;
-  --bg-header: #08182e;
-  --bg-footer: #050f1e;
+  --bg-canvas: #0b1c36;
+  --bg-alt: #0f2546;
+  --bg-surface: #15305a;
+  --bg-subtle: #1c3d70;
+  --bg-header: #0a1a33;
+  --bg-footer: #081529;
 
-  --hero-bg: radial-gradient(circle at 76% 44%, #122d54 0%, #091a32 45%, #071426 100%);
-  --hero-blob-fill: #13325c;
-  --hero-stripe-primary: #1a3d6e;
-  --hero-stripe-secondary: #315b91;
-  --hero-dot-color: #6ea0e6;
-  --hero-glow: rgba(74, 128, 204, 0.22);
+  --section-bg-a: linear-gradient(180deg, #0d213f 0%, #0b1d38 100%);
+  --section-bg-b: radial-gradient(ellipse 80% 60% at 85% 15%, rgba(89, 142, 214, 0.14) 0%, transparent 65%),
+    #102647;
+  --section-pattern-color: rgba(138, 180, 240, 0.08);
 
-  --text-primary: #ffffff;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --text-inverse: #071426;
+  --hero-bg: radial-gradient(circle at 76% 42%, #183a6d 0%, #0e2445 48%, #0a1b34 100%);
+  --hero-blob-fill: #1b427a;
+  --hero-stripe-primary: #224e8d;
+  --hero-stripe-secondary: #4a7ec4;
+  --hero-dot-color: #79acef;
+  --hero-glow: rgba(91, 143, 217, 0.24);
 
-  --border-subtle: #1b3356;
-  --border-default: #26426c;
-  --border-strong: #375a8d;
+  --text-primary: #f8fafc;
+  --text-secondary: #d7e2f0;
+  --text-muted: #a4b6cc;
+  --text-inverse: #0a1a33;
 
-  --accent: #5b8fd9;
-  --accent-hover: #73a2e5;
-  --accent-soft: #132b4f;
-  --accent-border: #2a4c7d;
-  --accent-text: #73a2e5;
+  --border-subtle: #244574;
+  --border-default: #31568a;
+  --border-strong: #4670ab;
 
-  --btn-primary-bg: #315b91;
-  --btn-primary-hover: #3f70ae;
+  --accent: #6aa0ea;
+  --accent-hover: #83b2f2;
+  --accent-soft: #1a3a6a;
+  --accent-border: #36609a;
+  --accent-text: #8bb8f5;
+
+  --btn-primary-bg: #3b6fb0;
+  --btn-primary-hover: #4b81c4;
   --btn-primary-text: #ffffff;
-  --btn-secondary-bg: rgba(14, 34, 63, 0.65);
-  --btn-secondary-border: #6b8ebd;
+  --btn-secondary-bg: rgba(21, 48, 90, 0.72);
+  --btn-secondary-border: #789fd2;
   --btn-secondary-text: #ffffff;
-  --btn-secondary-hover-bg: #17345c;
+  --btn-secondary-hover-bg: #1e4176;
 
-  --icon-circle-bg: #1a3c6b;
+  --icon-circle-bg: linear-gradient(135deg, #2b5a99 0%, #1d4072 100%);
   --icon-circle-text: #ffffff;
-  --arrow-circle-bg: #315b91;
+  --arrow-circle-bg: #3b6fb0;
   --arrow-circle-text: #ffffff;
-  --social-icon-color: #e2e8f0;
-  --social-icon-hover-bg: #17345c;
+  --social-icon-color: #e6eef8;
+  --social-icon-hover-bg: #1f4277;
+  --card-top-accent: linear-gradient(90deg, #4b81c4 0%, #83b2f2 100%);
 
   --status-live: #6ee7b7;
-  --status-live-bg: #102f2b;
+  --status-live-bg: #11342f;
   --status-error: #fca5a5;
-  --status-error-bg: #351b23;
+  --status-error-bg: #3a1f28;
 
-  --shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.28);
-  --shadow-sm: 0 10px 28px rgba(0, 0, 0, 0.36);
-  --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.45);
+  --shadow-xs: 0 2px 8px rgba(4, 12, 26, 0.25);
+  --shadow-sm: 0 6px 16px rgba(4, 12, 26, 0.24), 0 12px 28px rgba(4, 12, 26, 0.22);
+  --shadow-md: 0 10px 22px rgba(4, 12, 26, 0.3), 0 20px 42px rgba(4, 12, 26, 0.28);
+}
+
+/* ==========================================================================
+   Dark Theme — Laptop & Desktop: Lighter, Richer, More Balanced Navy
+   Prevents long stretches of nearly-black navy when scrolling on wide screens.
+   ========================================================================== */
+@media (min-width: 768px) {
+  [data-theme='dark'] {
+    --bg-canvas: #12284a;
+    --bg-alt: #163159;
+    --bg-surface: #1b3a69;
+    --bg-subtle: #22467c;
+    --bg-header: #0d2140;
+    --bg-footer: #0b1c37;
+
+    --section-bg-a: radial-gradient(ellipse 75% 55% at 12% 18%, rgba(92, 148, 224, 0.14) 0%, transparent 62%),
+      linear-gradient(180deg, #12294b 0%, #102442 100%);
+    --section-bg-b: radial-gradient(ellipse 80% 60% at 88% 15%, rgba(114, 168, 240, 0.16) 0%, transparent 64%),
+      radial-gradient(ellipse 65% 50% at 10% 85%, rgba(69, 122, 194, 0.12) 0%, transparent 60%),
+      linear-gradient(180deg, #17345e 0%, #142d52 100%);
+    --section-pattern-color: rgba(154, 193, 245, 0.1);
+
+    --hero-bg: radial-gradient(circle at 78% 40%, #24508f 0%, #173561 48%, #102546 100%);
+    --hero-blob-fill: #24508f;
+    --hero-stripe-primary: #2a5ba1;
+    --hero-stripe-secondary: #5a90d9;
+    --hero-dot-color: #93bef5;
+    --hero-glow: rgba(106, 160, 234, 0.28);
+
+    --border-subtle: #2c5289;
+    --border-default: #39639e;
+    --border-strong: #517fbe;
+
+    --shadow-sm: 0 6px 16px rgba(5, 16, 36, 0.22), 0 14px 30px rgba(5, 16, 36, 0.18);
+    --shadow-md: 0 10px 24px rgba(5, 16, 36, 0.28), 0 22px 44px rgba(5, 16, 36, 0.24);
+  }
 }

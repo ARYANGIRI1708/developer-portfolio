@@ -179,10 +179,11 @@
   box-shadow: var(--shadow-xs);
 }
 
-/* --- Rounded Surface Card --- */
+/* --- Rounded Surface Card (refined depth & subtle top accent) --- */
 .surface-card {
+  position: relative;
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   transition:
@@ -192,9 +193,9 @@
 }
 
 .surface-card:hover {
-  border-color: var(--accent-border);
+  border-color: var(--accent);
   box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
 /* --- Circular Navy Icon Badge --- */
@@ -206,8 +207,9 @@
   height: 2.75rem;
   flex-shrink: 0;
   border-radius: 50%;
-  background-color: var(--icon-circle-bg);
+  background: var(--icon-circle-bg);
   color: var(--icon-circle-text);
+  box-shadow: 0 4px 12px rgba(13, 36, 68, 0.18);
 }
 
 .icon-circle--sm {
