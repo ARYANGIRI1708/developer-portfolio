@@ -2,6 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import List
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -13,6 +14,15 @@ PLACEHOLDER_MARKERS = (
     "your-supabase-service-role-key",
     "re_your_resend_api_key",
 )
+
+
+def _normalize_secret(value: object) -> object:
+    if not isinstance(value, str):
+        return value
+    cleaned = value.strip()
+    if len(cleaned) >= 2 and cleaned[0] == cleaned[-1] and cleaned[0] in ('"', "'"):
+        cleaned = cleaned[1:-1].strip()
+    return cleaned
 
 
 def _is_real_value(value: str) -> bool:
@@ -44,6 +54,11 @@ class Settings(BaseSettings):
     supabase_resume_bucket: str = "portfolio-assets"
     supabase_resume_path: str = "resume/latest-resume.pdf"
     admin_allowed_emails: str = ""
+
+    @field_validator("supabase_service_role_key", mode="before")
+    @classmethod
+    def _clean_supabase_service_role_key(cls, value: object) -> object:
+        return _normalize_secret(value)
 
     # Resend (Transactional Email — configured in a later phase)
     resend_api_key: str = ""

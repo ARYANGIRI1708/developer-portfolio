@@ -90,6 +90,29 @@ class SupabaseConfigTests(unittest.TestCase):
         self.assertFalse(s.supabase_storage_configured)
         self.assertFalse(s.resend_configured)
 
+    def test_service_role_key_normalization(self):
+        raw_key = "sb_secret_valid_example_key_1234567890"
+        cases = [
+            (raw_key, raw_key),
+            (f"  {raw_key}\n", raw_key),
+            (f'"{raw_key}"', raw_key),
+            (f"'{raw_key}'", raw_key),
+            (f'  " {raw_key} " \t', raw_key),
+            (f'"{raw_key}', f'"{raw_key}'),
+            ('""', ""),
+            ("   ", ""),
+        ]
+        for raw, expected in cases:
+            with self.subTest(raw=raw):
+                s = Settings(
+                    _env_file=None,
+                    supabase_url="https://example-unit-test.supabase.co",
+                    supabase_service_role_key=raw,
+                )
+                self.assertEqual(s.supabase_service_role_key, expected)
+                self.assertEqual(s.supabase_db_write_configured, bool(expected))
+                self.assertEqual(s.supabase_storage_configured, bool(expected))
+
 
 class SupabaseEndpointTests(unittest.IsolatedAsyncioTestCase):
     def tearDown(self):
