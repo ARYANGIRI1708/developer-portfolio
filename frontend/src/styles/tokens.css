@@ -1,71 +1,104 @@
 /* ==========================================================================
-   Design System Tokens
-   Architectural neutral palette with refined forest-slate accent.
-   Light mode ("Alabaster") is default; Dark mode ("Obsidian") via data-theme.
+   Design System Tokens — Navy Blue & White Identity
+   Matches the provided light & dark reference themes precisely:
+     Navy Primary : #0B1F3A
+     Deep Navy    : #071426
+     Accent Blue  : #315B91
+     Background   : #F5F7FA
+     White        : #FFFFFF
+     Text Primary : #172B45
+     Text Muted   : #718096
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* --- Surfaces --- */
-  --bg-canvas: #faf9f7;
+  /* --- Brand Anchors (shared across both themes) --- */
+  --navy-primary: #0b1f3a;
+  --navy-deep: #071426;
+  --accent-blue: #315b91;
+  --accent-blue-hover: #244877;
+
+  /* --- Surfaces (Light Mode) --- */
+  --bg-canvas: #f5f7fa;
+  --bg-alt: #ffffff;
   --bg-surface: #ffffff;
-  --bg-subtle: #f2f0ec;
-  --bg-elevated: #ffffff;
-  --bg-overlay: rgba(20, 20, 19, 0.42);
-  --bg-header: rgba(250, 249, 247, 0.84);
+  --bg-subtle: #edf2f8;
+  --bg-header: #0b1f3a;
+  --bg-footer: #0b1f3a;
+
+  /* --- Hero Decorative Geometry (Light Mode) --- */
+  --hero-bg: #f8fafd;
+  --hero-blob-fill: #c8dcf4;
+  --hero-stripe-primary: #0b1f3a;
+  --hero-stripe-secondary: #315b91;
+  --hero-dot-color: #315b91;
+  --hero-glow: rgba(49, 91, 145, 0.12);
 
   /* --- Ink / Typography Colors --- */
-  --text-primary: #141413;
-  --text-secondary: #4e4d48;
-  --text-muted: #72706a;
-  --text-inverse: #faf9f7;
+  --text-primary: #172b45;
+  --text-secondary: #3d526d;
+  --text-muted: #718096;
+  --text-inverse: #ffffff;
 
-  /* --- Borders / Hairlines --- */
-  --border-subtle: #e8e5de;
-  --border-default: #dcd8cf;
-  --border-strong: #c4bfb4;
+  /* --- Borders --- */
+  --border-subtle: #e4eaf2;
+  --border-default: #d2dce8;
+  --border-strong: #b0c0d4;
 
-  /* --- Accent (Restrained Forest Slate) --- */
-  --accent: #1e4d46;
-  --accent-hover: #163a35;
-  --accent-soft: #eaf1ef;
-  --accent-border: #bfd2cd;
-  --accent-text: #1b463f;
+  /* --- Accent & Buttons (Light Mode) --- */
+  --accent: #315b91;
+  --accent-hover: #244877;
+  --accent-soft: #e9f0fa;
+  --accent-border: #c6d6ec;
+  --accent-text: #315b91;
+
+  --btn-primary-bg: #0b1f3a;
+  --btn-primary-hover: #14325c;
+  --btn-primary-text: #ffffff;
+  --btn-secondary-bg: #ffffff;
+  --btn-secondary-border: #0b1f3a;
+  --btn-secondary-text: #0b1f3a;
+  --btn-secondary-hover-bg: #edf2f8;
+
+  /* --- Card Icons & Badges --- */
+  --icon-circle-bg: #0b1f3a;
+  --icon-circle-text: #ffffff;
+  --arrow-circle-bg: #0b1f3a;
+  --arrow-circle-text: #ffffff;
+  --social-icon-color: #0b1f3a;
+  --social-icon-hover-bg: #e6eef8;
 
   /* --- Semantic States --- */
-  --status-live: #1e6b52;
-  --status-live-bg: #e7f4ee;
-  --status-wip: #7a5c1f;
-  --status-wip-bg: #f6f0e1;
-  --status-error: #8f2d2d;
-  --status-error-bg: #f9ecec;
+  --status-live: #1b6b4a;
+  --status-live-bg: #e6f4ed;
+  --status-error: #9b2c2c;
+  --status-error-bg: #fdecec;
 
   /* --- Typography --- */
-  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* --- Fluid Type Scale --- */
-  --text-xs: 0.75rem;      /* 12px */
-  --text-sm: 0.875rem;     /* 14px */
-  --text-base: 1rem;       /* 16px */
-  --text-lg: 1.125rem;     /* 18px */
-  --text-xl: 1.375rem;     /* 22px */
-  --text-2xl: clamp(1.75rem, 2.4vw, 2.25rem);
-  --text-3xl: clamp(2.25rem, 4vw, 3.25rem);
-  --text-hero: clamp(2.65rem, 5.2vw, 4.25rem);
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.75rem, 2.8vw, 2.35rem);
+  --text-hero: clamp(2.35rem, 4.6vw, 3.65rem);
 
-  --leading-tight: 1.08;
+  --leading-tight: 1.12;
   --leading-snug: 1.28;
   --leading-normal: 1.62;
-  --leading-relaxed: 1.75;
+  --leading-relaxed: 1.72;
 
-  --tracking-tight: -0.028em;
-  --tracking-snug: -0.014em;
-  --tracking-wide: 0.08em;
+  --tracking-tight: -0.025em;
+  --tracking-snug: -0.012em;
+  --tracking-wide: 0.06em;
 
-  /* --- Spacing Scale (4px base unit) --- */
+  /* --- Spacing Scale --- */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -76,74 +109,91 @@
   --space-10: 2.5rem;
   --space-12: 3rem;
   --space-16: 4rem;
-  --space-20: 5rem;
-  --space-24: clamp(4.5rem, 8vw, 7.5rem);
+  --space-24: clamp(3.75rem, 6.5vw, 5.5rem);
 
   /* --- Layout --- */
-  --container-max: 72rem;       /* 1152px */
-  --container-narrow: 48rem;    /* 768px */
-  --nav-height: 4.25rem;        /* 68px */
+  --container-max: 74rem;
+  --nav-height: 4.5rem;
 
   /* --- Radii --- */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --radius-full: 9999px;
 
-  /* --- Elevation (subtle & architectural) --- */
-  --shadow-xs: 0 1px 2px rgba(20, 20, 19, 0.04);
-  --shadow-sm: 0 4px 16px rgba(20, 20, 19, 0.05);
-  --shadow-drawer: -12px 0 40px rgba(20, 20, 19, 0.12);
+  /* --- Elevation --- */
+  --shadow-xs: 0 2px 6px rgba(11, 31, 58, 0.04);
+  --shadow-sm: 0 8px 24px rgba(11, 31, 58, 0.07);
+  --shadow-md: 0 14px 34px rgba(11, 31, 58, 0.11);
 
   /* --- Motion --- */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 150ms;
   --duration-base: 240ms;
-  --duration-slow: 520ms;
+  --duration-slow: 480ms;
 
   /* --- Z-index layers --- */
-  --z-base: 1;
   --z-rail: 30;
   --z-header: 50;
   --z-progress: 60;
-  --z-overlay: 80;
-  --z-drawer: 90;
 }
 
-/* Dark Theme: Warm Obsidian Charcoal */
+/* ==========================================================================
+   Dark Theme — Deep Navy Elegance
+   ========================================================================== */
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --bg-canvas: #111110;
-  --bg-surface: #181816;
-  --bg-subtle: #1f1f1c;
-  --bg-elevated: #1c1c1a;
-  --bg-overlay: rgba(0, 0, 0, 0.62);
-  --bg-header: rgba(17, 17, 16, 0.82);
+  --bg-canvas: #071426;
+  --bg-alt: #0a1b33;
+  --bg-surface: #0e223f;
+  --bg-subtle: #142d52;
+  --bg-header: #08182e;
+  --bg-footer: #050f1e;
 
-  --text-primary: #f2f0eb;
-  --text-secondary: #b9b5ac;
-  --text-muted: #8a867e;
-  --text-inverse: #141413;
+  --hero-bg: radial-gradient(circle at 76% 44%, #122d54 0%, #091a32 45%, #071426 100%);
+  --hero-blob-fill: #13325c;
+  --hero-stripe-primary: #1a3d6e;
+  --hero-stripe-secondary: #315b91;
+  --hero-dot-color: #6ea0e6;
+  --hero-glow: rgba(74, 128, 204, 0.22);
 
-  --border-subtle: #252522;
-  --border-default: #2f2e2a;
-  --border-strong: #44423c;
+  --text-primary: #ffffff;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-inverse: #071426;
 
-  --accent: #8cb5aa;
-  --accent-hover: #a5c9bf;
-  --accent-soft: #1a2724;
-  --accent-border: #2f4640;
-  --accent-text: #a5c9bf;
+  --border-subtle: #1b3356;
+  --border-default: #26426c;
+  --border-strong: #375a8d;
 
-  --status-live: #7ec4a5;
-  --status-live-bg: #172821;
-  --status-wip: #d9be82;
-  --status-wip-bg: #292316;
-  --status-error: #e09191;
-  --status-error-bg: #2c1a1a;
+  --accent: #5b8fd9;
+  --accent-hover: #73a2e5;
+  --accent-soft: #132b4f;
+  --accent-border: #2a4c7d;
+  --accent-text: #73a2e5;
 
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.32);
-  --shadow-drawer: -14px 0 44px rgba(0, 0, 0, 0.55);
+  --btn-primary-bg: #315b91;
+  --btn-primary-hover: #3f70ae;
+  --btn-primary-text: #ffffff;
+  --btn-secondary-bg: rgba(14, 34, 63, 0.65);
+  --btn-secondary-border: #6b8ebd;
+  --btn-secondary-text: #ffffff;
+  --btn-secondary-hover-bg: #17345c;
+
+  --icon-circle-bg: #1a3c6b;
+  --icon-circle-text: #ffffff;
+  --arrow-circle-bg: #315b91;
+  --arrow-circle-text: #ffffff;
+  --social-icon-color: #e2e8f0;
+  --social-icon-hover-bg: #17345c;
+
+  --status-live: #6ee7b7;
+  --status-live-bg: #102f2b;
+  --status-error: #fca5a5;
+  --status-error-bg: #351b23;
+
+  --shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 10px 28px rgba(0, 0, 0, 0.36);
+  --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.45);
 }

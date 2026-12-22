@@ -4,9 +4,12 @@ export function Footer({ profile }) {
   return (
     <footer className="site-footer">
       <div className="container site-footer__inner">
-        <p>
-          © {year} {profile.name}. Built with React, Vite, FastAPI &amp; Supabase.
-        </p>
+        <div className="site-footer__brand">
+          <span aria-hidden="true">{profile.monogram}</span>
+          <span>© {year} {profile.name}</span>
+        </div>
+
+        <p>{profile.role} · {profile.location}</p>
 
         <div className="site-footer__links">
           <a href="#home">Back to top</a>

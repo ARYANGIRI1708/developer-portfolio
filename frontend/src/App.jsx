@@ -15,7 +15,7 @@ import { AdminPanel } from './components/AdminPanel';
 import { Footer } from './components/Footer';
 
 const NAV_ITEMS = [
-  { id: 'home', label: 'Overview' },
+  { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'education', label: 'Education' },
   { id: 'skills', label: 'Skills' },
@@ -91,7 +91,7 @@ export default function App() {
 
       <Navbar
         profile={portfolio.profile}
-        navItems={NAV_ITEMS.filter((item) => item.id !== 'home')}
+        navItems={NAV_ITEMS}
         activeId={activeId}
         isScrolled={isScrolled}
         theme={theme}

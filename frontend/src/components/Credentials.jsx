@@ -18,7 +18,7 @@ export function Credentials({ credentials }) {
     <section id="credentials" className="section">
       <div className="container">
         <div className="section-header reveal">
-          <span className="eyebrow">04 · Certifications &amp; Activities</span>
+          <span className="eyebrow">Certifications &amp; Activities</span>
           <h2 className="section-title">Certifications &amp; Activities</h2>
           <p className="section-subtitle">
             Verified courses, technical certifications, campus involvement, and extracurricular activities.
@@ -41,12 +41,9 @@ export function Credentials({ credentials }) {
 
         <div className="credentials-grid reveal">
           {items.map((item) => (
-            <article
-              key={item.id}
-              className="surface-card credential-card"
-            >
+            <article key={item.id} className="surface-card credential-card">
               <div className="credential-card__top">
-                <span className="credential-card__type">{item.type}</span>
+                <span className="tag">{item.type}</span>
                 <span className="credential-card__year">{item.year}</span>
               </div>
 
@@ -58,11 +55,11 @@ export function Credentials({ credentials }) {
                   <a
                     href={item.url}
                     className="text-link"
-                    style={{ fontSize: '0.78rem' }}
+                    style={{ fontSize: '0.8rem' }}
                     target="_blank"
                     rel="noreferrer"
                   >
-                    View credential <IconArrowUpRight size={12} />
+                    View credential <IconArrowUpRight size={13} />
                   </a>
                 </div>
               )}

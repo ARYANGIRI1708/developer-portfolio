@@ -70,10 +70,10 @@ export function Contact({ profile }) {
   };
 
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="section section--alt">
       <div className="container">
         <div className="section-header reveal">
-          <span className="eyebrow">05 · Contact</span>
+          <span className="eyebrow">Contact</span>
           <h2 className="section-title">Start a conversation.</h2>
           <p className="section-subtitle">
             Interested in connecting about AI/ML, programming, hackathons, or student opportunities? Send a note below or reach out directly.
@@ -82,9 +82,9 @@ export function Contact({ profile }) {
 
         <div className="contact-grid">
           <div className="contact-info reveal">
-            <div className="contact-email-box">
+            <div className="surface-card contact-email-box">
               <div>
-                <p className="form-hint" style={{ marginBottom: '0.15rem' }}>
+                <p className="form-hint" style={{ marginBottom: '0.2rem' }}>
                   Direct email
                 </p>
                 <span className="contact-email-box__address">{profile.email}</span>
@@ -99,29 +99,31 @@ export function Contact({ profile }) {
               </button>
             </div>
 
-            <div className="contact-links-list">
-              {profile.githubUrl && (
-                <a href={profile.githubUrl} target="_blank" rel="noreferrer">
-                  <span>GitHub</span>
+            <div className="surface-card contact-links-card">
+              <div className="contact-links-list">
+                {profile.githubUrl && (
+                  <a href={profile.githubUrl} target="_blank" rel="noreferrer">
+                    <span>GitHub</span>
+                    <IconArrowUpRight size={15} />
+                  </a>
+                )}
+                {profile.linkedinUrl && (
+                  <a href={profile.linkedinUrl} target="_blank" rel="noreferrer">
+                    <span>LinkedIn</span>
+                    <IconArrowUpRight size={15} />
+                  </a>
+                )}
+                {profile.resumeUrl && (
+                  <a href={profile.resumeUrl} target="_blank" rel="noreferrer">
+                    <span>Download Resume (PDF)</span>
+                    <IconArrowUpRight size={15} />
+                  </a>
+                )}
+                <a href={`mailto:${profile.email}`}>
+                  <span>Open email client</span>
                   <IconArrowUpRight size={15} />
                 </a>
-              )}
-              {profile.linkedinUrl && (
-                <a href={profile.linkedinUrl} target="_blank" rel="noreferrer">
-                  <span>LinkedIn</span>
-                  <IconArrowUpRight size={15} />
-                </a>
-              )}
-              {profile.resumeUrl && (
-                <a href={profile.resumeUrl} target="_blank" rel="noreferrer">
-                  <span>Download Resume (PDF)</span>
-                  <IconArrowUpRight size={15} />
-                </a>
-              )}
-              <a href={`mailto:${profile.email}`}>
-                <span>Open email client</span>
-                <IconArrowUpRight size={15} />
-              </a>
+              </div>
             </div>
           </div>
 

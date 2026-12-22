@@ -10,7 +10,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-height) + 1rem);
+  scroll-padding-top: calc(var(--nav-height) + 0.75rem);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -66,30 +66,28 @@ blockquote {
   margin: 0;
 }
 
-/* Focus accessibility */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
-/* Selection styling */
 ::selection {
   background-color: var(--accent-soft);
   color: var(--accent-text);
 }
 
-/* Skip link for keyboard navigation */
 .skip-link {
   position: fixed;
   top: -100%;
   left: var(--space-4);
   z-index: 200;
   padding: var(--space-2) var(--space-4);
-  background: var(--text-primary);
-  color: var(--text-inverse);
+  background: var(--navy-primary);
+  color: #ffffff;
   font-size: var(--text-sm);
-  border-radius: var(--radius-sm);
+  font-weight: 500;
+  border-radius: var(--radius-full);
   transition: top var(--duration-fast) var(--ease-out);
 }
 
@@ -97,7 +95,6 @@ blockquote {
   top: var(--space-4);
 }
 
-/* Typography utilities */
 .font-display {
   font-family: var(--font-display);
   letter-spacing: var(--tracking-tight);
@@ -107,52 +104,62 @@ blockquote {
   font-family: var(--font-mono);
 }
 
+/* Reference-style pill badge eyebrow */
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
-  font-family: var(--font-mono);
+  gap: 0.45rem;
+  width: fit-content;
+  padding: 0.34rem 0.85rem;
+  font-family: var(--font-sans);
   font-size: var(--text-xs);
-  font-weight: 500;
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--accent-text);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-full);
 }
 
 .eyebrow::before {
   content: '';
   display: inline-block;
-  width: 1.75rem;
-  height: 1px;
-  background-color: var(--border-strong);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
 }
 
-/* Layout containers */
 .container {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  padding-inline: clamp(1.25rem, 3.5vw, 2.25rem);
 }
 
 .section {
   position: relative;
   padding-block: var(--space-24);
+  background-color: var(--bg-canvas);
   border-top: 1px solid var(--border-subtle);
+}
+
+.section--alt {
+  background-color: var(--bg-alt);
 }
 
 .section-header {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  gap: var(--space-3);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
   max-width: 44rem;
 }
 
 .section-title {
   font-family: var(--font-display);
   font-size: var(--text-2xl);
-  font-weight: 500;
+  font-weight: 700;
   line-height: var(--leading-snug);
   letter-spacing: var(--tracking-tight);
   color: var(--text-primary);
@@ -161,10 +168,9 @@ blockquote {
 .section-subtitle {
   font-size: var(--text-base);
   line-height: var(--leading-relaxed);
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 
-/* Screen-reader only */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -177,7 +183,6 @@ blockquote {
   border: 0;
 }
 
-/* Subtle scroll-reveal animation */
 .reveal {
   opacity: 0;
   transform: translateY(14px);

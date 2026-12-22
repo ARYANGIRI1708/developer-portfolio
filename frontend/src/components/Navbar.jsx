@@ -52,35 +52,34 @@ export function Navbar({ profile, navItems, activeId, isScrolled, theme, onToggl
           )}
 
           <div className="nav-actions">
-            {isAdminView ? (
-              <a href="#home" className="btn btn-secondary btn-sm">
+            {isAdminView && (
+              <a href="#home" className="nav-back-btn">
                 Back to portfolio
-              </a>
-            ) : (
-              <a
-                href={resumeHref}
-                className="btn btn-secondary btn-sm nav-resume-desktop"
-                {...(resumeExternal ? { target: '_blank', rel: 'noreferrer' } : {})}
-              >
-                <IconDownload size={13} />
-                <span>Resume</span>
               </a>
             )}
 
             <button
               type="button"
-              className="icon-btn"
+              className="theme-switch"
               onClick={onToggleTheme}
+              role="switch"
+              aria-checked={theme === 'dark'}
               aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
               title={theme === 'light' ? 'Dark mode' : 'Light mode'}
             >
-              {theme === 'light' ? <IconMoon size={16} /> : <IconSun size={16} />}
+              <span className="theme-switch__thumb" aria-hidden="true" />
+              <span className="theme-switch__icon theme-switch__icon--sun">
+                <IconSun size={13} />
+              </span>
+              <span className="theme-switch__icon theme-switch__icon--moon">
+                <IconMoon size={13} />
+              </span>
             </button>
 
             {!isAdminView && (
               <button
                 type="button"
-                className="icon-btn nav-toggle"
+                className="nav-toggle"
                 onClick={() => setMenuOpen((open) => !open)}
                 aria-expanded={menuOpen}
                 aria-controls="mobile-navigation"
@@ -120,7 +119,7 @@ export function Navbar({ profile, navItems, activeId, isScrolled, theme, onToggl
               <IconDownload size={15} />
               <span>{resumeExternal ? 'Download Resume' : 'Request Resume'}</span>
             </a>
-            <p className="form-hint" style={{ textAlign: 'center' }}>
+            <p style={{ textAlign: 'center', fontSize: '0.78rem', color: 'rgba(255,255,255,0.68)' }}>
               {profile.role} · {profile.location}
             </p>
           </div>
