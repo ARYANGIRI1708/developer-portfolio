@@ -1,6 +1,3 @@
-from contextlib import asynccontextmanager
-import hashlib
-import logging
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -12,28 +9,6 @@ from app.config import get_settings
 from app.routers import admin, contact, health, portfolio
 
 settings = get_settings()
-logger = logging.getLogger("uvicorn.error")
-
-
-def _service_role_key_diagnostic(raw_key: str) -> str:
-    """Return a safe, non-reversible startup diagnostic for SUPABASE_SERVICE_ROLE_KEY."""
-    if not raw_key:
-        return "[DIAG] SUPABASE_SERVICE_ROLE_KEY format=unknown len=0 sha256_12=none"
-    if raw_key.count(".") == 2:
-        fmt = "legacy JWT"
-    elif raw_key.startswith("sb_secret_"):
-        fmt = "sb_secret"
-    else:
-        fmt = "unknown"
-    digest = hashlib.sha256(raw_key.encode("utf-8")).hexdigest()[:12]
-    return f"[DIAG] SUPABASE_SERVICE_ROLE_KEY format={fmt} len={len(raw_key)} sha256_12={digest}"
-
-
-@asynccontextmanager
-async def lifespan(_app: FastAPI):
-    logger.info(_service_role_key_diagnostic(get_settings().supabase_service_role_key))
-    yield
-
 
 app = FastAPI(
     title=settings.app_name,
@@ -41,7 +16,6 @@ app = FastAPI(
     docs_url="/api/docs",
     redoc_url="/api/redoc",
     openapi_url="/api/openapi.json",
-    lifespan=lifespan,
 )
 
 app.add_middleware(
